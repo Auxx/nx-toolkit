@@ -19,7 +19,7 @@ const defaultNgOptions = (): Partial<NgAppSchema> => ({
   skipTests: false,
   linter: 'eslint',
   unitTestRunner: UnitTestRunner.Jest,
-  e2eTestRunner: E2eTestRunner.None,
+  e2eTestRunner: E2eTestRunner.Playwright,
   strict: true,
   skipPackageJson: false,
   standalone: true,
