@@ -1,12 +1,7 @@
 import { applicationGenerator, E2eTestRunner, UnitTestRunner } from '@nx/angular/generators';
-import {
-  addProjectConfiguration,
-  formatFiles,
-  generateFiles,
-  removeDependenciesFromPackageJson,
-  Tree
-} from '@nx/devkit';
-import * as path from 'path';
+import { removeDependenciesFromPackageJson, Tree } from '@nx/devkit';
+import { ProjectType } from '@nx/workspace';
+import { PathFinder } from '../../utils/path-finder/path-finder';
 import { AppGeneratorSchema, NgAppSchema } from './app.schema';
 
 const defaultNgOptions = (): Partial<NgAppSchema> => ({
@@ -30,9 +25,11 @@ const defaultNgOptions = (): Partial<NgAppSchema> => ({
 });
 
 export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
+  const pathFinder = new PathFinder();
+
   const ngOptions = {
     ...defaultNgOptions(),
-    directory: `apps/${options.name}`,
+    directory: pathFinder.project(options.name, ProjectType.Application).rel,
     prefix: options.prefix,
     port: options.port
   };
@@ -42,6 +39,7 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
   removeDependenciesFromPackageJson(tree, [], [ 'prettier', 'eslint-config-prettier' ]);
   tree.delete('.prettierignore');
   tree.delete('.prettierrc');
+  tree.delete(pathFinder.srcContent('nx-welcome.component.ts', ProjectType.Application).rel);
 
   // const projectRoot = `libs/${ options.name }`;
   // addProjectConfiguration(
