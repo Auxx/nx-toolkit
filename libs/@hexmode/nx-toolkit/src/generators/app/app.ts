@@ -32,7 +32,7 @@ const defaultNgOptions = (): Partial<NgAppSchema> => ({
 export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
   const ngOptions = {
     ...defaultNgOptions(),
-    directory: options.name,
+    directory: `apps/${options.name}`,
     prefix: options.prefix,
     port: options.port
   };
