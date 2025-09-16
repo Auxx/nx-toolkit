@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "app": {
+      "factory": "./src/generators/app/app",
+      "schema": "./src/generators/app/app.schema.json",
+      "description": "Creates an Angular application."
+    }
+  }
+}
