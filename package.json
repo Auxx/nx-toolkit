@@ -30,6 +30,7 @@
     "@nx/jest": "21.5.2",
     "@nx/js": "21.5.2",
     "@nx/playwright": "21.5.2",
+    "@nx/plugin": "^21.5.2",
     "@nx/web": "21.5.2",
     "@nx/workspace": "21.5.2",
     "@playwright/test": "^1.36.0",
@@ -55,5 +56,8 @@
     "tslib": "^2.3.0",
     "typescript": "~5.9.2",
     "typescript-eslint": "^8.40.0"
+  },
+  "volta": {
+    "node": "22.19.0"
   }
 }
