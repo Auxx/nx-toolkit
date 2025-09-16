@@ -40,6 +40,8 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
   const result = await applicationGenerator(tree, ngOptions);
 
   removeDependenciesFromPackageJson(tree, [], [ 'prettier', 'eslint-config-prettier' ]);
+  tree.delete('.prettierignore');
+  tree.delete('.prettierrc');
 
   // const projectRoot = `libs/${ options.name }`;
   // addProjectConfiguration(
