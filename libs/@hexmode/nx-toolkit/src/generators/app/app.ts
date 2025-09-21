@@ -1,7 +1,8 @@
 import { applicationGenerator, E2eTestRunner, UnitTestRunner } from '@nx/angular/generators';
 import { removeDependenciesFromPackageJson, Tree } from '@nx/devkit';
 import { ProjectType } from '@nx/workspace';
-import { PathFinder } from '../../utils/path-finder/path-finder';
+import { GeneratorContext } from '../../lib/generator-context/generator-context';
+import { PathFinder } from '../../lib/path-finder/path-finder';
 import { AppGeneratorSchema, NgAppSchema } from './app.schema';
 
 const defaultNgOptions = (): Partial<NgAppSchema> => ({
@@ -25,7 +26,8 @@ const defaultNgOptions = (): Partial<NgAppSchema> => ({
 });
 
 export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
-  const pathFinder = new PathFinder();
+  const context = GeneratorContext.getInstance();
+  const pathFinder = context.inject(PathFinder);
 
   const ngOptions = {
     ...defaultNgOptions(),
