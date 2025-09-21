@@ -1,6 +1,7 @@
 import { applicationGenerator, E2eTestRunner, UnitTestRunner } from '@nx/angular/generators';
-import { removeDependenciesFromPackageJson, Tree } from '@nx/devkit';
+import { generateFiles, removeDependenciesFromPackageJson, Tree } from '@nx/devkit';
 import { ProjectType } from '@nx/workspace';
+import { joinPathFragments } from 'nx/src/utils/path';
 import { GeneratorContext } from '../../lib/generator-context/generator-context';
 import { PathFinder } from '../../lib/path-finder/path-finder';
 import { AppGeneratorSchema, NgAppSchema } from './app.schema';
@@ -37,25 +38,21 @@ export async function appGenerator(tree: Tree, options: AppGeneratorSchema) {
   };
 
   const result = await applicationGenerator(tree, ngOptions);
+  const srcContent = pathFinder.srcContent(options.name, ProjectType.Application).rel;
 
   removeDependenciesFromPackageJson(tree, [], [ 'prettier', 'eslint-config-prettier' ]);
   tree.delete('.prettierignore');
   tree.delete('.prettierrc');
-  tree.delete(pathFinder.srcContent('nx-welcome.component.ts', ProjectType.Application).rel);
 
-  // const projectRoot = `libs/${ options.name }`;
-  // addProjectConfiguration(
-  //   tree,
-  //   options.name,
-  //   {
-  //     root: projectRoot,
-  //     projectType: 'library',
-  //     sourceRoot: `${ projectRoot }/src`,
-  //     targets: {}
-  //   }
-  // );
-  // generateFiles(tree, path.join(__dirname, 'files'), projectRoot, options);
-  // await formatFiles(tree);
+  tree.delete(joinPathFragments(srcContent, 'app.config.ts'));
+  tree.delete(joinPathFragments(srcContent, 'app.html'));
+  tree.delete(joinPathFragments(srcContent, 'app.routes.ts'));
+  tree.delete(joinPathFragments(srcContent, 'app.scss'));
+  tree.delete(joinPathFragments(srcContent, 'app.spec.ts'));
+  tree.delete(joinPathFragments(srcContent, 'app.ts'));
+  tree.delete(joinPathFragments(srcContent, 'nx-welcome.ts'));
+
+  generateFiles(tree, joinPathFragments(__dirname, 'files'), pathFinder.project(options.name, ProjectType.Application).rel, {});
 
   return async () => {
     result();
