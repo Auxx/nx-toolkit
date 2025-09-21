@@ -1,6 +1,7 @@
 import { ProjectType } from '@nx/workspace';
 import { joinPathFragments } from 'nx/src/utils/path';
 import { workspaceRoot } from 'nx/src/utils/workspace-root';
+import { GeneratorContext } from '../generator-context/generator-context';
 
 export interface PathPair {
   rel: string;
@@ -71,3 +72,5 @@ export class PathFinder {
     };
   };
 }
+
+GeneratorContext.getInstance().provide(PathFinder);
